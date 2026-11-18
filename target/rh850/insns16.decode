@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (c) 2026 Linumiz
+
+&rr16       r1 r2
+&ri16       imm r2
+&r1_16      r1
+&sld        r2 disp
+
+%disp9      11:s5 4:3                   !function=ex_shift_1
+
+@rr16       r2:5 ...... r1:5            &rr16
+@ri16       r2:5 ...... imm:s5          &ri16
+
+{
+  NOP       0000000000000000
+  reserved16 00000 000000 -----
+  MOV_rr    ..... 000000 .....          @rr16
+}
+{
+  RIE1      0000000001000000
+  FETRAP    0 vector:4 000010 00000
+  reserved16 1 ---- 000010 00000
+}
+{
+  JMP_r     00000 000011 r1:5
+}
+CMP_rr      ..... 001111 .....          @rr16
+{
+  CALLT     0000001000 imm:6
+  MOV_i5    ..... 010000 .....          @ri16
+}
+CMP_i5      ..... 010011 .....          @ri16
+Bcond9      ..... 1011 ... cond:4       disp=%disp9

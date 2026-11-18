@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (c) 2026 Linumiz
+
+&rrr        r1 r2 r3
+&rrrc       r1 r2 r3 cond
+&rri        r1 r2 imm
+&rr         r1 r2
+&r23        r2 r3
+&mem        r1 r2 disp
+&mem23      r1 r3 disp
+&memi       r1 r3
+&bit        r1 bit disp
+&bins       r1 r2 msb lsb
+&mac        r1 r2 r3 r4
+&cond_r2    r2 cond
+
+%disp16     17:s15                      !function=ex_shift_1
+%disp22     0:s6 17:15                  !function=ex_shift_1
+%imm32      16:16                       !function=append_hi16
+%vector8    27:3 0:5
+
+
+{
+  MOV_i32   ................ 00000 110001 r1:5         imm=%imm32
+  MOVEA     imm:s16 r2:5 110001 r1:5
+}
+{
+  MOVHI     imm:16 r2:5 110010 r1:5
+}
+{
+  reserved32 ---------------1 00000 110111 00000
+}
+LD_W        ...............1 r2:5 111001 r1:5          disp=%disp16
+ST_W        ...............1 r2:5 111011 r1:5          disp=%disp16
+{
+  JR22      ...............0 00000 11110 ......       disp=%disp22
+  copro     ----- ------ 11101 00000 111101 -----
+  reserved32 ---------------1 00000 11110 ------
+}
+{
+  reserved32 ---------------1 00000 111111 - 0101
+}
+RIE2        0000000000000000 imm5:5 1111111 imm4:4
+CTRET       0000000101000100 0000011111100000
+DI          0000000101100000 0000011111100000
+EI          0000000101100000 1000011111100000
+EIRET       0000000101001000 0000011111100000
+FERET       0000000101001010 0000011111100000
+HALT        0000000100100000 0000011111100000
+SNOOZE      0000000100100000 0000111111100000
+RESBANK     1000000101100000 0000011111100000
+TRAP        0000000100000000 00000111111 vector:5
+SYSCALL     00 ... 00101100000 11010111111 .....       vector=%vector8
+{
+  reserved32 00000 00101100000 11000111111 -----
+}
+&fp2        r2 r3
+&fp3        r1 r2 r3
+&fpcmov     fcbit r1 r2 r3
+&fpcmp      fcond fcbit r1 r2
+&fptrfsr    fcbit
+{
+  reservedfpu 00000 1000001 ---0 ----0 111111 ----0
+  reservedfpu 00000 1000000 ---0 ----- 111111 -----
+  COPRO1    ----- 1 sel:5 ---- 0 ----- 111111 -----
+}
+LDSR        selid:5 00000100000 regid:5 111111 rs:5
+STSR        selid:5 00001000000 rd:5 111111 regid:5
