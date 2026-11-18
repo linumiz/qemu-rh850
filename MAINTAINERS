@@ -1802,6 +1802,14 @@ F: include/hw/ppc/spapr_fadump.h
 F: include/hw/ppc/pnv_mpipl.h
 F: tests/functional/ppc64/test_fadump.py
 
+RH850 Machines
+--------------
+rh850-u2c
+M: Parthiban Nallathambi <parthiban@linumiz.com>
+M: Saravanan Sekar <saravanan@linumiz.com>
+S: Maintained
+F: docs/system/target-rh850.rst
+
 RISC-V Machines
 ---------------
 OpenTitan
