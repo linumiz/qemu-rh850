@@ -1809,6 +1809,9 @@ M: Parthiban Nallathambi <parthiban@linumiz.com>
 M: Saravanan Sekar <saravanan@linumiz.com>
 S: Maintained
 F: docs/system/target-rh850.rst
+F: hw/intc/rh850_intc.c
+F: hw/intc/rh850_u2c8_level.c.inc
+F: include/hw/intc/rh850_intc.h
 
 RISC-V Machines
 ---------------
