@@ -57,6 +57,11 @@ static int ex_shift_1(DisasContext *ctx, int x)
     return x << 1;
 }
 
+static int ex_plus_16(DisasContext *ctx, int x)
+{
+    return x + 16;
+}
+
 static uint32_t next_hw(DisasContext *ctx)
 {
     uint32_t hw = translator_lduw_end(ctx->env, &ctx->base,
@@ -156,6 +161,12 @@ static bool gen_check_sv(DisasContext *ctx)
         return true;
     }
     return false;
+}
+
+static void gen_log_undefined(DisasContext *ctx, const char *what)
+{
+    tcg_gen_movi_i32(cpu_pc, ctx->pc);
+    gen_helper_log_undefined(tcg_env, tcg_constant_ptr(what));
 }
 
 static bool trans_reserved16(DisasContext *ctx, arg_reserved16 *a)
@@ -540,6 +551,7 @@ static bool trans_JMP_r(DisasContext *ctx, arg_JMP_r *a)
     return true;
 }
 
+#include "trans_alu.c.inc"
 
 static bool trans_LDSR(DisasContext *ctx, arg_LDSR *a)
 {
