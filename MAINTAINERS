@@ -1820,8 +1820,10 @@ F: docs/system/target-rh850.rst
 F: hw/intc/rh850_intc.c
 F: hw/intc/rh850_u2c8_level.c.inc
 F: hw/timer/renesas_ostm.c
+F: hw/char/renesas_rlin3.c
 F: include/hw/intc/rh850_intc.h
 F: include/hw/timer/renesas_ostm.h
+F: include/hw/char/renesas_rlin3.h
 
 RISC-V Machines
 ---------------
