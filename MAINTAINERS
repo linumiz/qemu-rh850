@@ -1828,6 +1828,7 @@ F: include/hw/rh850/
 F: include/hw/intc/rh850_intc.h
 F: include/hw/timer/renesas_ostm.h
 F: include/hw/char/renesas_rlin3.h
+F: tests/qtest/rh850-intc-test.c
 
 RISC-V Machines
 ---------------
