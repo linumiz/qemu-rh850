@@ -7,6 +7,9 @@
 &sld        r2 disp
 
 %disp9      11:s5 4:3                   !function=ex_shift_1
+%sdisp_h    0:7                         !function=ex_shift_1
+%sdisp_w    1:6                         !function=ex_shift_2
+%sdisp_hu   0:4                         !function=ex_shift_1
 
 @rr16       r2:5 ...... r1:5            &rr16
 @ri16       r2:5 ...... imm:s5          &ri16
@@ -27,6 +30,8 @@ NOT         ..... 000001 .....          @rr16
 }
 {
   JMP_r     00000 000011 r1:5
+  SLD_BU    r2:5 0000110 disp:4         &sld
+  SLD_HU    r2:5 0000111 ....           &sld disp=%sdisp_hu
 }
 {
   ZXB       00000 000100 .....          @r1_16
@@ -63,4 +68,10 @@ SHR_i5      ..... 010100 .....          @ru16
 SAR_i5      ..... 010101 .....          @ru16
 SHL_i5      ..... 010110 .....          @ru16
 MULH_i5     ..... 010111 .....          @ri16
+SLD_B       r2:5 0110 disp:7            &sld
+SST_B       r2:5 0111 disp:7            &sld
+SLD_H       r2:5 1000 .......           &sld disp=%sdisp_h
+SST_H       r2:5 1001 .......           &sld disp=%sdisp_h
+SLD_W       r2:5 1010 ...... 0          &sld disp=%sdisp_w
+SST_W       r2:5 1010 ...... 1          &sld disp=%sdisp_w
 Bcond9      ..... 1011 ... cond:4       disp=%disp9

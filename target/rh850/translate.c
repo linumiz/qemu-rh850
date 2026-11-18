@@ -57,6 +57,11 @@ static int ex_shift_1(DisasContext *ctx, int x)
     return x << 1;
 }
 
+static int ex_shift_2(DisasContext *ctx, int x)
+{
+    return x << 2;
+}
+
 static int ex_plus_16(DisasContext *ctx, int x)
 {
     return x + 16;
@@ -74,6 +79,16 @@ static uint32_t next_hw(DisasContext *ctx)
 static int append_hi16(DisasContext *ctx, int x)
 {
     return x | next_hw(ctx) << 16;
+}
+
+static int ex_disp23(DisasContext *ctx, int x)
+{
+    return sextract32(next_hw(ctx) << 7 | x, 0, 23);
+}
+
+static int ex_disp23_h(DisasContext *ctx, int x)
+{
+    return ex_disp23(ctx, x << 1);
 }
 
 #include "decode-insns16.c.inc"
@@ -553,6 +568,7 @@ static bool trans_JMP_r(DisasContext *ctx, arg_JMP_r *a)
 
 #include "trans_alu.c.inc"
 #include "trans_muldiv.c.inc"
+#include "trans_mem.c.inc"
 
 static bool trans_LDSR(DisasContext *ctx, arg_LDSR *a)
 {
