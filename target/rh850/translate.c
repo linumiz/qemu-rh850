@@ -552,6 +552,7 @@ static bool trans_JMP_r(DisasContext *ctx, arg_JMP_r *a)
 }
 
 #include "trans_alu.c.inc"
+#include "trans_muldiv.c.inc"
 
 static bool trans_LDSR(DisasContext *ctx, arg_LDSR *a)
 {
