@@ -597,6 +597,7 @@ static bool trans_JMP_r(DisasContext *ctx, arg_JMP_r *a)
 #include "trans_muldiv.c.inc"
 #include "trans_mem.c.inc"
 #include "trans_branch.c.inc"
+#include "trans_excl.c.inc"
 
 static bool trans_LDSR(DisasContext *ctx, arg_LDSR *a)
 {
