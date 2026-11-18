@@ -3,3 +3,14 @@
 
 config RH850_SYSCTL
     bool
+
+config RH850_U2C
+    bool
+    default y
+    depends on RH850
+    select RH850_INTC
+    select RH850_SYSCTL
+    select RENESAS_OSTM
+    select RENESAS_RLIN3
+    select SIFIVE_TEST
+    select UNIMP
