@@ -91,6 +91,33 @@ static int ex_disp23_h(DisasContext *ctx, int x)
     return ex_disp23(ctx, x << 1);
 }
 
+static int ex_disp32(DisasContext *ctx, int x)
+{
+    return next_hw(ctx) << 16 | x << 1;
+}
+
+static int ex_list12(DisasContext *ctx, int x)
+{
+    return (x >> 1) << 21 | (x & 1);
+}
+
+static int ex_prepare_ep(DisasContext *ctx, int ff)
+{
+    uint32_t lo;
+
+    switch (ff) {
+    case 1:
+        return (int16_t)next_hw(ctx);
+    case 2:
+        return next_hw(ctx) << 16;
+    case 3:
+        lo = next_hw(ctx);
+        return lo | next_hw(ctx) << 16;
+    default:
+        return 0;
+    }
+}
+
 #include "decode-insns16.c.inc"
 #include "decode-insns32.c.inc"
 
@@ -569,6 +596,7 @@ static bool trans_JMP_r(DisasContext *ctx, arg_JMP_r *a)
 #include "trans_alu.c.inc"
 #include "trans_muldiv.c.inc"
 #include "trans_mem.c.inc"
+#include "trans_branch.c.inc"
 
 static bool trans_LDSR(DisasContext *ctx, arg_LDSR *a)
 {
