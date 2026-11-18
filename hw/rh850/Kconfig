@@ -14,3 +14,15 @@ config RH850_U2C
     select RENESAS_RLIN3
     select SIFIVE_TEST
     select UNIMP
+
+config RH850_U2X
+    bool
+    default y
+    depends on RH850
+    select RH850_INTC
+    select RH850_SYSCTL
+    select RENESAS_OSTM
+    select RENESAS_RLIN3
+    select SIFIVE_TEST
+    select UNIMP
+    select SPLIT_IRQ
